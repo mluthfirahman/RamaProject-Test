@@ -29,59 +29,39 @@
   <div id="comments"></div>
 
   <!-- Firebase SDK -->
-  <script type="module">
-    // Import Firebase
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+  <script>
+  const API_URL = "http://localhost:3000/api/comments";
+  const form = document.getElementById("commentForm");
+  const commentsDiv = document.getElementById("comments");
 
-    // ✅ Ganti dengan config dari Firebase Console
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "XXXXXXX",
-      appId: "XXXXXXX"
-    };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = form.name.value;
+    const email = form.email.value;
+    const comment = form.comment.value;
 
-    // Init Firebase
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const form = document.getElementById("commentForm");
-    const commentsDiv = document.getElementById("comments");
-
-    // Save comment
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = form.name.value;
-      const email = form.email.value;
-      const comment = form.comment.value;
-
-      await addDoc(collection(db, "comments"), {
-        name,
-        email,
-        comment,
-        createdAt: new Date()
-      });
-
-      form.reset();
-      loadComments();
+    await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, comment })
     });
 
-    // Load comments
-    async function loadComments() {
-      commentsDiv.innerHTML = "";
-      const querySnapshot = await getDocs(collection(db, "comments"));
-      querySnapshot.forEach((doc) => {
-        const data = doc.data();
-        const p = document.createElement("p");
-        p.innerHTML = `<strong>${data.name}</strong>: ${data.comment}`;
-        commentsDiv.appendChild(p);
-      });
-    }
-
+    form.reset();
     loadComments();
-  </script>
+  });
+
+  async function loadComments() {
+    commentsDiv.innerHTML = "";
+    const res = await fetch(API_URL);
+    const comments = await res.json();
+    comments.forEach((data) => {
+      const p = document.createElement("p");
+      p.innerHTML = `<strong>${data.name}</strong>: ${data.comment}`;
+      commentsDiv.appendChild(p);
+    });
+  }
+
+  loadComments();
+</script>
 </body>
 </html>

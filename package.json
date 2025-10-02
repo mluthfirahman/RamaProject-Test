@@ -1,0 +1,21 @@
+{
+  "type": "module",
+  "name": "rama-project-test",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mluthfirahman/RamaProject-Test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mluthfirahman/RamaProject-Test/issues"
+  },
+  "homepage": "https://github.com/mluthfirahman/RamaProject-Test#readme"
+}
